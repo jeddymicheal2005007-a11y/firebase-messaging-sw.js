@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delmas Admin</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body { background: #000; color: #fff; font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; }
+        .box { border: 1px solid #333; padding: 40px; border-radius: 24px; width: 85%; }
+        button { background: #fff; color: #000; border: none; padding: 18px; border-radius: 12px; font-weight: bold; width: 100%; font-size: 16px; cursor: pointer; }
+        #token { margin-top: 20px; font-size: 10px; color: #666; word-break: break-all; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>DELMAS</h1>
+    <p>Push Notification Setup</p>
+    <button onclick="activate()">Connect My Phone</button>
+    <div id="token"></div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.0.0/firebase-app.js";
+    import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/9.0.0/firebase-messaging.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAI5eJlcEoobCRbnVvo8P577hIYD-CW5AQ",
+        authDomain: "delmas-948a9.firebaseapp.com",
+        projectId: "delmas-948a9",
+        messagingSenderId: "846789755458",
+        appId: "1:846789755458:web:4a741b0b53c589645963db"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const messaging = getMessaging(app);
+
+    window.activate = async () => {
+        try {
+            const permission = await Notification.requestPermission();
+            if (permission === 'granted') {
+                const token = await getToken(messaging, { 
+                    vapidKey: 'BLepyvxvouM21syX3b-HVpHg9_aTgbc8VSg2bMqlMqdovG1cEIyPp1QwPx8JaatCIgO0quDknvdVL9mvOfKYX2g' 
+                });
+                document.getElementById('token').innerText = "Token Generated! Copy it for testing.";
+                console.log("Device Token:", token);
+                alert("Token: " + token);
+            }
+        } catch (err) {
+            alert("Error: " + err.message);
+        }
+    }
+</script>
+
+</body>
+</html>
